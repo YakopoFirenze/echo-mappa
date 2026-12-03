@@ -58,7 +58,7 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
 .ev em{display:block;font-style:italic;text-transform:uppercase;margin-top:9px;line-height:1.12}
 .ev .pe{display:block;text-transform:uppercase;line-height:1.12}
 .ev .q{display:flex;align-items:center;gap:7px;line-height:1.12}
-.ev.past{opacity:.45}
+.ev.past,.day.past{opacity:.45}
 .foot{font-size:14px;color:var(--soft);margin-top:20px;border-top:1px solid var(--ink);padding-top:10px}
 .foot a{color:var(--ink)}
 /* marker */
@@ -256,7 +256,7 @@ function render(){
   document.getElementById('giorni').innerHTML = txt;
   etichette();
   document.getElementById('list').innerHTML = Object.keys(giorni).sort().map(d =>
-    '<div class="day">'+new Date(d+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+'</div>'+
+    '<div class="day'+(giorni[d].every(e => e.s.k==='p')?' past':'')+'">'+new Date(d+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+'</div>'+
     giorni[d].map(e => '<button class="ev'+(e.s.k==='p'?' past':'')+'" data-i="'+e.i+'" type="button"><span class="lu">'+esc(e.luogo)+'</span><span class="ci">'+esc(e.citta)+'</span><em>'+esc(e.titolo)+'</em>'+(e.persone?'<span class="pe">'+esc(e.persone)+'</span>':'')+'<span class="q">'+esc(e.tipo)+(e.inizio?' H'+esc(e.inizio)+(e.fine?'–'+esc(e.fine):''):'')+(e.s.k==='g'?' · oggi <i class="d g"></i>':'')+'</span></button>').join('')
   ).join('');
   highlight();
