@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
 <style>
-:root{--violet:#7b3a7c;--ink:#241427;--soft:#7a6878;--hair:#d6d6d2;--line:#e9e9e6;--paper:#ffffff;--map:#feffd9;--orange:#fa7333;--blue:#9dbccd;--yellow:#feffd9;--green:#19b36b;--red:#ff3b30;--grey:#b9b6c2}
+:root{--violet:#6f457d;--ink:#242124;--soft:#7a6878;--hair:#d6d6d2;--line:#e9e9e6;--paper:#ffffff;--map:#ffffff;--orange:#fa7333;--blue:#d5dde6;--yellow:#feffd9;--green:#6f457d;--red:#ff3b30;--grey:#b9b6c2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.25 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
 header{padding:24px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px}
@@ -92,6 +92,9 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
 .sp{width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
 .mk{position:relative;width:20px;height:20px}
 .mk i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+
+.np{position:relative;width:26px;height:26px}.np .pulse{position:absolute;inset:0;border-radius:50%;background:var(--violet);animation:pulse 1.6s ease-out infinite}.np b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px var(--ink);font:600 13px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.np .pulse{animation:none}}
 .mk.s-p i{width:14px;height:14px;inset:3px}
 .mk .pulse{position:absolute;inset:0;border-radius:50%;animation:pulse 1.2s ease-out infinite}
 .mk.blink i{animation:blink 1s steps(2,jump-none) infinite}
@@ -122,7 +125,7 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
     <div class="legend">
       <span><i class="d s"></i>Spazio d'arte</span>
       <span><i class="d y"></i>Evento in settimana</span>
-      <span><i class="d g"></i>Oggi</span>
+      <span><i class="num" style="width:18px;height:18px;font-size:11px;margin:0;border:0">1</i>Oggi (tappa del percorso)</span>
     </div>
   </section>
   <aside>
@@ -186,6 +189,7 @@ function icon(k){
   return L.divIcon({className:'', iconSize:[20,20], iconAnchor:[10,10],
     html:'<div class="mk s-'+k+(anim?' blink':'')+'">'+(anim?'<span class="pulse" style="background:'+col[k]+'"></span>':'')+'<i style="background:'+col[k]+'"></i></div>'});
 }
+const iconNum = n => L.divIcon({className:'', iconSize:[26,26], iconAnchor:[13,13], html:'<div class="np"><span class="pulse"></span><b>'+n+'</b></div>'});
 const norm = t => String(t||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const haSpazio = e => (dati.spazi || []).some(sp => norm(sp.luogo) === norm(e.luogo));
 const stesso = (e,sp) => norm(e.luogo) === norm(sp.luogo) || (!haSpazio(e) && Math.abs(e.lat-sp.lat) < 0.0004 && Math.abs(e.lon-sp.lon) < 0.0005);
@@ -207,12 +211,13 @@ function render(){
   markers.forEach(m => m.remove()); markers = [];
   const ev = dati.eventi.map((e,i) => ({...e, i, s: stato(e, now)}));
   // un pallino per luogo: vince lo stato più "caldo"
-  const rank = {r:0,g:1,y:2,p:3}, perLuogo = {};
+  const rank = {r:0,g:1,y:2,p:3}, perLuogo = {}, perChiave = {};
   ev.filter(e => e.s.k !== 'p').forEach(e => { const key = e.lat+','+e.lon; if (!perLuogo[key] || rank[e.s.k] < rank[perLuogo[key].s.k]) perLuogo[key] = e; });
   Object.values(perLuogo).sort((a,b)=>rank[b.s.k]-rank[a.s.k]).forEach(e => {
-    const m = L.marker(vis(e), {icon: icon(e.s.k), title: e.luogo, zIndexOffset: (3-rank[e.s.k])*100}).addTo(map)
+    const m = L.marker(vis(e), {icon: e.s.k === 'g' ? iconNum('•') : icon(e.s.k), title: e.luogo, zIndexOffset: (3-rank[e.s.k])*100}).addTo(map)
       .bindPopup('<b>'+esc(e.luogo)+'</b><br>'+esc(e.citta)+'<br>'+esc(e.titolo)+'<br><span style="font-weight:700">'+esc(quando(e))+'</span><br><a href="'+gmaps(e)+'" target="_blank" rel="noopener">Portami lì →</a>');
-    m.bindTooltip(esc(e.luogo), {permanent:true, direction:'right', offset:[10,0], className:'fermata'});
+    m.bindTooltip(esc(e.luogo), {permanent:true, direction:'right', offset:[e.s.k === 'g' ? 13 : 10,0], className:'fermata'});
+    perChiave[e.lat+','+e.lon] = m;
     m.on('click', () => { sel = e.i; highlight(); apri(e); });
     markers.push(m);
   });
@@ -238,8 +243,9 @@ function render(){
     attivi(giorno).sort((a,b) => (a.inizio||'99').localeCompare(b.inizio||'99')).forEach(e => { if (!tappe.some(t => t.lat===e.lat && t.lon===e.lon)) tappe.push(e); });
     let pts = [];
     for (let i = 0; i < tappe.length-1; i++) pts = pts.concat(otto(...[tappe[i], tappe[i+1]].map(t => { const v = vis(t); return {lat:v[0], lon:v[1]}; }), i % 2 === 0));
-    if (pts.length) { L.polyline(pts, {color:'#241427', weight:13, lineJoin:'round', interactive:false}).addTo(linee); L.polyline(pts, {color:'#fa7333', weight:7, lineJoin:'round', interactive:false}).addTo(linee); }
-    tappe.forEach((e,i) => L.marker(vis(e), {icon: L.divIcon({className:'', iconSize:[22,22], iconAnchor:[-2,26], html:'<i class="num">'+(i+1)+'</i>'}), interactive:false, zIndexOffset:1000}).addTo(linee));
+    if (pts.length) { L.polyline(pts, {color:'#242124', weight:13, lineJoin:'round', interactive:false}).addTo(linee); L.polyline(pts, {color:'#6f457d', weight:7, lineJoin:'round', interactive:false}).addTo(linee); }
+    // oggi il numero della tappa prende il posto del pallino; per un percorso dei prossimi giorni resta accanto al pallino giallo
+    tappe.forEach((e,i) => { const m = perChiave[e.lat+','+e.lon]; if (oggi && m && e.s.k === 'g') m.setIcon(iconNum(i+1)); else L.marker(vis(e), {icon: L.divIcon({className:'', iconSize:[22,22], iconAnchor:[-2,26], html:'<i class="num">'+(i+1)+'</i>'}), interactive:false, zIndexOffset:1000}).addTo(linee); });
     txt = '<b>'+(oggi ? 'Percorso di oggi' : 'Prossimo percorso: '+g.toLocaleDateString('it-IT',{weekday:'long',day:'numeric'}))+'</b>'+tappe.map((e,i) => '<span><i class="num">'+(i+1)+'</i>'+esc(e.luogo)+(e.inizio ? ' · '+e.inizio : '')+'</span>').join('');
   }
   document.getElementById('giorni').innerHTML = txt;
@@ -262,7 +268,7 @@ function apri(e){ // due mini schermate: il post Instagram e la mappa vera ingra
   if (!miniMap){ miniMap = L.map('mini', {zoomControl:false}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(miniMap); miniMap.attributionControl.setPrefix(''); }
   miniMap.invalidateSize(); miniMap.setView([e.lat, e.lon], 17);
   if (miniPin) miniPin.remove();
-  miniPin = L.circleMarker([e.lat, e.lon], {radius:11, color:'#241427', weight:4, fillColor:'#fa7333', fillOpacity:1}).addTo(miniMap).bindTooltip(esc(e.luogo), {permanent:true, direction:'top', offset:[0,-10], className:'fermata'});
+  miniPin = L.circleMarker([e.lat, e.lon], {radius:11, color:'#242124', weight:4, fillColor:'#6f457d', fillOpacity:1}).addTo(miniMap).bindTooltip(esc(e.luogo), {permanent:true, direction:'top', offset:[0,-10], className:'fermata'});
 }
 function chiudi(){ document.getElementById('pIG').hidden = document.getElementById('pOSM').hidden = true; }
 document.querySelectorAll('.mini .x').forEach(b => b.onclick = chiudi);
