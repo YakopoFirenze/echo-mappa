@@ -40,6 +40,7 @@ header p{margin:0;font-size:clamp(20px,3vw,30px);line-height:.98;letter-spacing:
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .legend b{font-weight:400;text-transform:uppercase}
 #giorni b{flex:0 0 100%}
+#giorni span[data-i]{cursor:pointer}#giorni span[data-i]:hover{text-decoration:underline}#giorni span[data-i]:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .d{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid var(--ink);flex:none}
 .y{background:var(--yellow)}.g{background:var(--green)}.r{background:var(--red)}.p,.s{background:var(--paper);width:8px;height:8px;margin:2px}
 .views{position:absolute;top:10px;right:10px;z-index:500;display:flex}
@@ -251,7 +252,7 @@ function render(){
     if (pts.length) { L.polyline(pts, {color:'#242124', weight:7, lineJoin:'round', interactive:false}).addTo(linee); L.polyline(pts, {color:'#6f457d', weight:3, lineJoin:'round', interactive:false}).addTo(linee); }
     // oggi il numero della tappa prende il posto del pallino; per un percorso dei prossimi giorni resta accanto al pallino giallo
     tappe.forEach((e,i) => { const m = perChiave[e.lat+','+e.lon]; if (oggi && m && e.s.k === 'g') m.setIcon(iconNum(i+1)); else L.marker(vis(e), {icon: L.divIcon({className:'', iconSize:[22,22], iconAnchor:[-2,26], html:'<i class="num">'+(i+1)+'</i>'}), interactive:false, zIndexOffset:1000}).addTo(linee); });
-    txt = '<b>'+(oggi ? 'Percorso di oggi' : 'Prossimo percorso: '+g.toLocaleDateString('it-IT',{weekday:'long',day:'numeric'}))+'</b>'+tappe.map((e,i) => '<span><i class="num">'+(i+1)+'</i>'+esc(e.luogo)+(e.inizio ? ' · '+e.inizio : '')+'</span>').join('');
+    txt = '<b>'+(oggi ? 'Percorso di oggi' : 'Prossimo percorso: '+g.toLocaleDateString('it-IT',{weekday:'long',day:'numeric'}))+'</b>'+tappe.map((e,i) => '<span data-i="'+e.i+'" role="button" tabindex="0"><i class="num">'+(i+1)+'</i>'+esc(e.luogo)+(e.inizio ? ' · '+e.inizio : '')+'</span>').join('');
   }
   document.getElementById('giorni').innerHTML = txt;
   etichette();
@@ -289,6 +290,7 @@ const scegli = ev => {
   if (window.innerWidth < 860) document.getElementById('map').scrollIntoView({behavior:'smooth'});
 };
 document.getElementById('list').addEventListener('click', scegli);
+const gEl = document.getElementById('giorni'); gEl.addEventListener('click', scegli); gEl.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); scegli(ev); } }); // anche le tappe del percorso aprono le schede
 const vFi = document.getElementById('vFi'), vTo = document.getElementById('vTo');
 vFi.onclick = () => { map.fitBounds(FIRENZE); vFi.classList.add('on'); vTo.classList.remove('on'); };
 vTo.onclick = () => { map.fitBounds(L.latLngBounds(dati.eventi.concat(dati.spazi || []).map(e=>[e.lat,e.lon])).pad(0.15)); vTo.classList.add('on'); vFi.classList.remove('on'); };
