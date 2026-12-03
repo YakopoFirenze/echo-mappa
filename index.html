@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ECHO Mappa">
-<meta name="theme-color" content="#f6e7d5">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Gli eventi d'arte della settimana di ECHO – florence art agenda, sulla mappa.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ECHO Mappa">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
 <style>
-:root{--violet:#7b3a7c;--ink:#241427;--soft:#7a6878;--hair:#dccbbd;--line:#e6d6c4;--paper:#f6e7d5;--orange:#fa7333;--blue:#9dbccd;--yellow:#feffd9;--green:#19b36b;--red:#ff3b30;--grey:#b9b6c2}
+:root{--violet:#7b3a7c;--ink:#241427;--soft:#7a6878;--hair:#d6d6d2;--line:#e9e9e6;--paper:#ffffff;--map:#feffd9;--orange:#fa7333;--blue:#9dbccd;--yellow:#feffd9;--green:#19b36b;--red:#ff3b30;--grey:#b9b6c2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.25 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
 header{padding:24px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px}
@@ -34,9 +34,9 @@ h1{margin:0;line-height:0}
 h1 img{display:block;width:clamp(96px,14vw,136px);height:auto}
 header p{margin:0;font-size:clamp(20px,3vw,30px);line-height:.98;letter-spacing:-.045em;text-transform:uppercase}
 .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;padding:8px max(4vw,16px) 30px;max-width:1400px}
-.mapbox{align-self:start;border:1px solid var(--ink);overflow:hidden;background:var(--paper);position:relative}
+.mapbox{align-self:start;border:1px solid var(--ink);overflow:hidden;background:var(--map);position:relative}
 #map{height:min(72vh,680px);min-height:380px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 12px;font-size:14px;border-top:1px solid var(--ink)}
+.legend{background:var(--paper);display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 12px;font-size:14px;border-top:1px solid var(--ink)}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .legend b{font-weight:400;text-transform:uppercase}
 .d{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid var(--ink);flex:none}
@@ -86,6 +86,8 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
 .fermata{font:600 12px/1.15 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:uppercase;color:var(--ink);background:var(--paper);border:0;border-radius:0;padding:3px 7px;box-shadow:none;white-space:nowrap}
 .fermata::before{display:none}
 .nolab .fermata{display:none}
+.citta{display:none;transform:translate(-50%,-50%);position:absolute;white-space:nowrap;font:600 12px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;color:var(--ink);background:var(--paper);padding:4px 7px;pointer-events:none}
+.lontano .citta{display:block}
 .sp{width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
 .mk{position:relative;width:20px;height:20px}
 .mk i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
@@ -100,7 +102,6 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
 .leaflet-popup-content b{font-weight:400;font-size:17px;text-transform:uppercase;letter-spacing:-.03em}
 .leaflet-popup-content a{color:var(--ink)}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:22px}#map{height:58vh}aside{padding-left:16px}.sk-st{display:flex;align-items:center;padding:4px 38px 4px 10px;font-size:10px;line-height:1.1}}
-.oggi{margin-left:auto;text-align:right;font-size:clamp(14px,1.6vw,18px);line-height:1.22;letter-spacing:-.01em;border-top:2px solid var(--violet);padding-top:8px;max-width:min(100%,360px)}.oggi[hidden]{display:none}.oggi b{display:block;font-weight:600;text-transform:uppercase}.oggi span{display:block}.oggi .og{font-size:1.25em;line-height:1.15}.oggi button{all:unset;display:block;margin-left:auto;cursor:pointer}.oggi button+button{margin-top:8px}.oggi button:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
 .ic{display:block;margin-top:6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
 .im{display:block;margin:2px 0 6px;line-height:1.25}.im b{font-weight:700;text-transform:uppercase}.if{opacity:.6}
 </style>
@@ -108,7 +109,6 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
 <body>
 <header>
   <h1><img src="logo.svg" width="1032" height="560" alt="ECHO – florence art agenda"></h1>
-  <div class="oggi" id="oggi" hidden></div>
 </header>
 <div class="wrap">
   <section class="mapbox">
@@ -171,7 +171,9 @@ function otto(a, b, diagPrima){ // spezzata a 45/90 gradi tra due luoghi
   const mid = diagPrima ? [a.lat+sy*m, a.lon+sx*m/KX] : (Math.abs(dx) > Math.abs(dy) ? [a.lat, b.lon-sx*m/KX] : [b.lat-sy*m, a.lon]);
   return [[a.lat,a.lon], mid, [b.lat,b.lon]];
 }
-const etichette = () => document.getElementById('map').classList.toggle('nolab', map.getZoom() < 12.5);
+const etichette = () => { const m = document.getElementById('map'), z = map.getZoom(); m.classList.toggle('nolab', z < 12.5); m.classList.toggle('lontano', z < 10.5); };
+// nomi delle città: a grandezza fissa, visibili solo da lontano
+[['Firenze',43.77,11.25,0,-40],['Prato',43.88,11.10,0,-32],['Pistoia',43.93,10.92,0,-30],['Lucca',43.843,10.503,0,-16],['Pisa',43.716,10.40,22,16],['Livorno',43.55,10.315,44,-14],['Siena',43.318,11.33,0,-22],['Arezzo',43.463,11.88,0,-16],['Grosseto',42.763,11.11,0,-16],['Poppi',43.722,11.765,0,-22],['Carrara',44.08,10.10,26,-12]].forEach(c => L.marker([c[1],c[2]], {icon: L.divIcon({className:'', iconSize:[0,0], iconAnchor:[-c[3],-c[4]], html:'<span class="citta">'+c[0]+'</span>'}), interactive:false, keyboard:false, zIndexOffset:-1000}).addTo(map));
 map.on('zoomend', () => { etichette(); if (dati) render(); });
 const svgLayer = (url, bounds) => fetch(url).then(r => r.text()).then(t => { const el = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement; el.setAttribute('preserveAspectRatio','none'); return L.svgOverlay(el, bounds, {interactive:false, pane:'base'}); });
 svgLayer('toscana.svg', TOSCANA).then(l => { l.addTo(map); l.bringToBack(); return svgLayer('firenze.svg', FIRENZE_SVG); }).then(l => l.addTo(map));
@@ -245,10 +247,6 @@ function render(){
     '<div class="day">'+new Date(d+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+'</div>'+
     giorni[d].map(e => '<button class="ev'+(e.s.k==='p'?' past':'')+'" data-i="'+e.i+'" type="button"><span class="lu">'+esc(e.luogo)+'</span><span class="ci">'+esc(e.citta)+'</span><em>'+esc(e.titolo)+'</em>'+(e.persone?'<span class="pe">'+esc(e.persone)+'</span>':'')+'<span class="q">'+esc(e.tipo)+(e.inizio?' H'+esc(e.inizio)+(e.fine?'–'+esc(e.fine):''):'')+(e.s.k==='g'?' · oggi <i class="d g"></i>':'')+'</span></button>').join('')
   ).join('');
-  // in alto a destra gli eventi di oggi, come nel manifesto
-  const og = ev.filter(e => e.s.k === 'g'), box = document.getElementById('oggi'), dm = now.getDate()+'/'+(now.getMonth()+1)+'/'+String(now.getFullYear()).slice(2);
-  box.hidden = !og.length;
-  box.innerHTML = og.slice(0,1).map(e => '<button type="button" data-i="'+e.i+'"><b>'+esc(e.luogo)+'</b><span class="og">'+dm+'</span><span>'+(e.inizio ? 'h '+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '')+' ' : '')+esc(e.titolo)+'</span>'+(e.persone ? '<span>'+esc(e.persone)+'</span>' : '')+'</button>').join('')+(og.length > 1 ? '<span>+ '+(og.length-1)+(og.length === 2 ? ' altro evento oggi' : ' altri eventi oggi')+'</span>' : '');
   highlight();
 }
 let miniMap = null, miniPin = null;
@@ -279,7 +277,6 @@ const scegli = ev => {
   if (window.innerWidth < 860) document.getElementById('map').scrollIntoView({behavior:'smooth'});
 };
 document.getElementById('list').addEventListener('click', scegli);
-document.getElementById('oggi').addEventListener('click', scegli);
 const vFi = document.getElementById('vFi'), vTo = document.getElementById('vTo');
 vFi.onclick = () => { map.fitBounds(FIRENZE); vFi.classList.add('on'); vTo.classList.remove('on'); };
 vTo.onclick = () => { map.fitBounds(L.latLngBounds(dati.eventi.concat(dati.spazi || []).map(e=>[e.lat,e.lon])).pad(0.15)); vTo.classList.add('on'); vFi.classList.remove('on'); };
