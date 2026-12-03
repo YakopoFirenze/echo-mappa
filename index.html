@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
 <style>
-:root{--violet:#7b3a7c;--ink:#241427;--soft:#7a6878;--hair:#dccbbd;--line:#e6d6c4;--paper:#f6e7d5;--orange:#fa7333;--blue:#9dbccd;--yellow:#ffd60a;--green:#19b36b;--red:#ff3b30;--grey:#b9b6c2}
+:root{--violet:#7b3a7c;--ink:#241427;--soft:#7a6878;--hair:#dccbbd;--line:#e6d6c4;--paper:#f6e7d5;--orange:#fa7333;--blue:#9dbccd;--yellow:#feffd9;--green:#19b36b;--red:#ff3b30;--grey:#b9b6c2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:300 16px/1.25 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
 header{padding:24px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px}
@@ -45,8 +45,6 @@ header p{margin:0;font-size:clamp(20px,3vw,30px);line-height:.98;letter-spacing:
 .views button{font:300 15px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:8px 14px;min-height:40px;cursor:pointer}
 .views button+button{border-left:0}
 .views button.on{background:var(--violet);border-color:var(--violet);color:var(--paper)}
-.fuori{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:500;font:300 15px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;background:var(--violet);color:var(--paper);border:0;border-radius:0;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
-.fuori[hidden]{display:none}
 aside{border-left:1px solid var(--ink);padding-left:24px}
 aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.055em;margin:0 0 4px;color:var(--ink)}
 .day{font-size:14px;text-transform:uppercase;color:var(--soft);margin:26px 0 6px}
@@ -89,9 +87,9 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
 .fermata::before{display:none}
 .nolab .fermata{display:none}
 .sp{width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
-.mk{position:relative;width:34px;height:34px}
-.mk i{position:absolute;inset:0;border-radius:50%;border:4px solid var(--ink);box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--ink)}
-.mk.s-p i{width:22px;height:22px;inset:6px}
+.mk{position:relative;width:20px;height:20px}
+.mk i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.mk.s-p i{width:14px;height:14px;inset:3px}
 .mk .pulse{position:absolute;inset:0;border-radius:50%;animation:pulse 1.2s ease-out infinite}
 .mk.blink i{animation:blink 1s steps(2,jump-none) infinite}
 @keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.6);opacity:0}}
@@ -115,7 +113,7 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
 <div class="wrap">
   <section class="mapbox">
     <div class="views"><button id="vFi" class="on" type="button">Firenze</button><button id="vTo" type="button">Toscana</button></div>
-    <div style="position:relative"><button id="fuori" class="fuori" type="button" hidden></button>
+    <div style="position:relative">
     <div id="pIG" class="mini" hidden><button class="x" type="button" aria-label="Chiudi">×</button><div class="igwrap" id="scheda"></div><a class="apri" id="igLink" target="_blank" rel="noopener">Apri su Instagram →</a></div>
     <div id="pOSM" class="mini" hidden><button class="x" type="button" aria-label="Chiudi">×</button><div id="mini"></div><a class="apri" id="goLink" target="_blank" rel="noopener">Portami lì →</a></div>
     <div id="map" role="region" aria-label="Mappa degli eventi"></div></div>
@@ -182,7 +180,7 @@ let dati = null, markers = [], sel = null;
 
 function icon(k){
   const anim = k==='g'||k==='r';
-  return L.divIcon({className:'', iconSize:[34,34], iconAnchor:[17,17],
+  return L.divIcon({className:'', iconSize:[20,20], iconAnchor:[10,10],
     html:'<div class="mk s-'+k+(anim?' blink':'')+'">'+(anim?'<span class="pulse" style="background:'+col[k]+'"></span>':'')+'<i style="background:'+col[k]+'"></i></div>'});
 }
 const norm = t => String(t||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
@@ -211,7 +209,7 @@ function render(){
   Object.values(perLuogo).sort((a,b)=>rank[b.s.k]-rank[a.s.k]).forEach(e => {
     const m = L.marker(vis(e), {icon: icon(e.s.k), title: e.luogo, zIndexOffset: (3-rank[e.s.k])*100}).addTo(map)
       .bindPopup('<b>'+esc(e.luogo)+'</b><br>'+esc(e.citta)+'<br>'+esc(e.titolo)+'<br><span style="font-weight:700">'+esc(quando(e))+'</span><br><a href="'+gmaps(e)+'" target="_blank" rel="noopener">Portami lì →</a>');
-    m.bindTooltip(esc(e.luogo), {permanent:true, direction:'right', offset:[16,0], className:'fermata'});
+    m.bindTooltip(esc(e.luogo), {permanent:true, direction:'right', offset:[10,0], className:'fermata'});
     m.on('click', () => { sel = e.i; highlight(); apri(e); });
     markers.push(m);
   });
@@ -238,7 +236,7 @@ function render(){
     let pts = [];
     for (let i = 0; i < tappe.length-1; i++) pts = pts.concat(otto(...[tappe[i], tappe[i+1]].map(t => { const v = vis(t); return {lat:v[0], lon:v[1]}; }), i % 2 === 0));
     if (pts.length) { L.polyline(pts, {color:'#241427', weight:13, lineJoin:'round', interactive:false}).addTo(linee); L.polyline(pts, {color:'#fa7333', weight:7, lineJoin:'round', interactive:false}).addTo(linee); }
-    tappe.forEach((e,i) => L.marker(vis(e), {icon: L.divIcon({className:'', iconSize:[22,22], iconAnchor:[-4,32], html:'<i class="num">'+(i+1)+'</i>'}), interactive:false, zIndexOffset:1000}).addTo(linee));
+    tappe.forEach((e,i) => L.marker(vis(e), {icon: L.divIcon({className:'', iconSize:[22,22], iconAnchor:[-2,26], html:'<i class="num">'+(i+1)+'</i>'}), interactive:false, zIndexOffset:1000}).addTo(linee));
     txt = '<b>'+(oggi ? 'Percorso di oggi' : 'Prossimo percorso: '+g.toLocaleDateString('it-IT',{weekday:'long',day:'numeric'}))+'</b>'+tappe.map((e,i) => '<span><i class="num">'+(i+1)+'</i>'+esc(e.luogo)+(e.inizio ? ' · '+e.inizio : '')+'</span>').join('');
   }
   document.getElementById('giorni').innerHTML = txt;
@@ -250,7 +248,7 @@ function render(){
   // in alto a destra gli eventi di oggi, come nel manifesto
   const og = ev.filter(e => e.s.k === 'g'), box = document.getElementById('oggi'), dm = now.getDate()+'/'+(now.getMonth()+1)+'/'+String(now.getFullYear()).slice(2);
   box.hidden = !og.length;
-  box.innerHTML = og.slice(0,2).map(e => '<button type="button" data-i="'+e.i+'"><b>'+esc(e.luogo)+'</b><span class="og">'+dm+'</span><span>'+(e.inizio ? 'h '+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '')+' ' : '')+esc(e.titolo)+'</span>'+(e.persone ? '<span>'+esc(e.persone)+'</span>' : '')+'</button>').join('')+(og.length > 2 ? '<span>+ '+(og.length-2)+(og.length === 3 ? ' altro evento oggi' : ' altri eventi oggi')+'</span>' : '');
+  box.innerHTML = og.slice(0,1).map(e => '<button type="button" data-i="'+e.i+'"><b>'+esc(e.luogo)+'</b><span class="og">'+dm+'</span><span>'+(e.inizio ? 'h '+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '')+' ' : '')+esc(e.titolo)+'</span>'+(e.persone ? '<span>'+esc(e.persone)+'</span>' : '')+'</button>').join('')+(og.length > 1 ? '<span>+ '+(og.length-1)+(og.length === 2 ? ' altro evento oggi' : ' altri eventi oggi')+'</span>' : '');
   highlight();
 }
 let miniMap = null, miniPin = null;
@@ -282,18 +280,15 @@ const scegli = ev => {
 };
 document.getElementById('list').addEventListener('click', scegli);
 document.getElementById('oggi').addEventListener('click', scegli);
-const vFi = document.getElementById('vFi'), vTo = document.getElementById('vTo'), fuori = document.getElementById('fuori');
-const nFuori = () => dati ? dati.eventi.filter(e => stato(e, adesso()).k !== 'p' && !L.latLngBounds(FIRENZE).contains([e.lat,e.lon])).length : 0;
-function badge(show){ const n = nFuori(); fuori.hidden = !show || n === 0; fuori.textContent = '+' + n + (n === 1 ? ' evento' : ' eventi') + ' fuori Firenze →'; }
-vFi.onclick = () => { map.fitBounds(FIRENZE); vFi.classList.add('on'); vTo.classList.remove('on'); badge(true); };
-vTo.onclick = () => { map.fitBounds(L.latLngBounds(dati.eventi.concat(dati.spazi || []).map(e=>[e.lat,e.lon])).pad(0.15)); vTo.classList.add('on'); vFi.classList.remove('on'); badge(false); };
-fuori.onclick = () => vTo.onclick();
+const vFi = document.getElementById('vFi'), vTo = document.getElementById('vTo');
+vFi.onclick = () => { map.fitBounds(FIRENZE); vFi.classList.add('on'); vTo.classList.remove('on'); };
+vTo.onclick = () => { map.fitBounds(L.latLngBounds(dati.eventi.concat(dati.spazi || []).map(e=>[e.lat,e.lon])).pad(0.15)); vTo.classList.add('on'); vFi.classList.remove('on'); };
 
 Promise.all([fetch('eventi.json?'+Date.now()).then(r => r.json()), fetch('spazi.json?'+Date.now()).then(r => r.json()).catch(() => ({spazi:[]}))]).then(([d, sp]) => {
   dati = d; dati.spazi = sp.spazi || [];
   dati.eventi.forEach(e => { const s = dati.spazi.find(x => norm(x.luogo) === norm(e.luogo)); if (s) { e.lat = s.lat; e.lon = s.lon; } }); // la posizione precisa è quella dello spazio
   document.getElementById('week').textContent = 'Settimana '+d.settimana;
-  render(); badge(true); setInterval(() => { render(); badge(vFi.classList.contains('on')); }, 60000);
+  render(); setInterval(render, 60000);
 }).catch(() => { document.getElementById('list').textContent = 'Eventi non disponibili in questo momento.'; });
 }
 </script>
