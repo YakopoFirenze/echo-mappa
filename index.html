@@ -245,7 +245,7 @@ function render(){
     attivi(giorno).sort((a,b) => (a.inizio||'99').localeCompare(b.inizio||'99')).forEach(e => { if (!tappe.some(t => t.lat===e.lat && t.lon===e.lon)) tappe.push(e); });
     let pts = [];
     for (let i = 0; i < tappe.length-1; i++) pts = pts.concat(otto(...[tappe[i], tappe[i+1]].map(t => { const v = vis(t); return {lat:v[0], lon:v[1]}; }), i % 2 === 0));
-    if (pts.length) { L.polyline(pts, {color:'#242124', weight:13, lineJoin:'round', interactive:false}).addTo(linee); L.polyline(pts, {color:'#6f457d', weight:7, lineJoin:'round', interactive:false}).addTo(linee); }
+    if (pts.length) { L.polyline(pts, {color:'#242124', weight:7, lineJoin:'round', interactive:false}).addTo(linee); L.polyline(pts, {color:'#6f457d', WEIGHTX
     // oggi il numero della tappa prende il posto del pallino; per un percorso dei prossimi giorni resta accanto al pallino giallo
     tappe.forEach((e,i) => { const m = perChiave[e.lat+','+e.lon]; if (oggi && m && e.s.k === 'g') m.setIcon(iconNum(i+1)); else L.marker(vis(e), {icon: L.divIcon({className:'', iconSize:[22,22], iconAnchor:[-2,26], html:'<i class="num">'+(i+1)+'</i>'}), interactive:false, zIndexOffset:1000}).addTo(linee); });
     txt = '<b>'+(oggi ? 'Percorso di oggi' : 'Prossimo percorso: '+g.toLocaleDateString('it-IT',{weekday:'long',day:'numeric'}))+'</b>'+tappe.map((e,i) => '<span><i class="num">'+(i+1)+'</i>'+esc(e.luogo)+(e.inizio ? ' · '+e.inizio : '')+'</span>').join('');
